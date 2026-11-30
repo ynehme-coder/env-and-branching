@@ -2,7 +2,7 @@ name : Renovate Bot
 
 on:
   schedule: 
-    -cron: "5 10 * 11 2"
+    - cron: "5 10 * 11 2"
 
     workflow_dispatch:
       input:
