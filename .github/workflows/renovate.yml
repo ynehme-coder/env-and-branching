@@ -39,4 +39,9 @@ jobs:
       with: 
         configurationFile: renovate.json
         token: ${{screts.RENOVATE_TOKEN}}
-        env-regex: ^(RENOVATE_|LOG_LEVEL)
+        env-regex: "^(RENOVATE_|LOG_LEVEL)"
+
+      env: 
+        LOG_LEVEL: ${{github.events.inputs.log_level || 'info'}}
+        RENOVATE_REPOSITORIES: ${{github.repository}}
+        RENOVATE_FORCE: ${{github.event.inputs.ignore_schedule == 'true' && '{"schedule":null}' || '{}'}}
